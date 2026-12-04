@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Room Booker — Iqbal Hussein</title>
-<meta name="description" content="Books a Carleton library study room every night, on a fixed weekly schedule.">
+<meta name="description" content="Books Carleton library study rooms every night, using the rooms and times each person sets in a small web app.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239E1A1F'/><circle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
@@ -32,20 +32,20 @@
       <rect class="s fill" x="67.1" y="67" width="14.3" height="17.5"/></svg></div>
   <header class="project-head">
     <h1>Room Booker</h1>
-    <p class="lede">Study rooms at Carleton&#x27;s library fill up fast. This service runs every night in Docker and books the same room seven days ahead. It reads slot times from the booking system&#x27;s own availability data instead of guessing from the page, and refuses to click if the two disagree.</p>
-    <div class="actions"><a class="ext" href="https://github.com/IqbalHussein/room-booking-system">Source on GitHub</a></div>
+    <p class="lede">Study rooms at Carleton&#x27;s library fill up fast. Each person sets the rooms and times they want in a scheduler web app, and a service running every night in Docker books them seven days ahead under that person&#x27;s own account. It reads slot times from the booking system&#x27;s own availability data instead of guessing from the page, and refuses to click if the two disagree.</p>
+    <div class="actions"><a class="ext" href="https://room-booking-scheduler.vercel.app">Open room-booking-scheduler.vercel.app</a><a class="ext" href="https://github.com/IqbalHussein/room-booking-system">Source on GitHub</a></div>
   </header>
   <section class="project-body">
     <dl class="facts">
-      <dt>Built with</dt><dd>Java, Spring Boot, Selenium, Docker</dd>
-      <dt>Status</dt><dd>Source code</dd>
+      <dt>Built with</dt><dd>Java, Spring Boot, Selenium, Docker, JavaScript, Vercel Functions and Blob</dd>
+      <dt>Status</dt><dd>Live</dd>
     </dl>
     <h2>What it does</h2>
-    <ul class="points"><li>Every run ends as succeeded, skipped, unavailable or failed. A room that&#x27;s already taken isn&#x27;t a failure.</li><li>Failures name the step that broke and what the booker actually saw.</li><li>Slot matching and parsing are unit-tested against recorded responses, without a browser.</li></ul>
+    <ul class="points"><li>A weekly editor for time blocks, each with up to five rooms in priority order: if the first is taken, it tries the next.</li><li>Flags when two people want the same room at overlapping times, and keeps each person within the library&#x27;s three-hour daily limit.</li><li>Each night&#x27;s result (booked, taken or failed) shows on the person&#x27;s profile, and failures name the step that broke.</li><li>Profiles are encrypted and locked behind a passcode, and new ones need an invite code.</li></ul>
   </section>
   <nav class="pager" aria-label="More projects">
-    <a href="java-to-uml.html"><span>Previous</span>Java to UML</a>
-    <a href="pitchscanner.html"><span>Next</span>PitchScanner</a>
+    <a href="protohybrid.html"><span>Previous</span>ProtoHybrid</a>
+    <a href="mycelium.html"><span>Next</span>Mycelium</a>
   </nav>
 </main>
 <script>

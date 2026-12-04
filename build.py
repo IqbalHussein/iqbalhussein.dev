@@ -148,6 +148,23 @@ PROJECTS = [
         repo="https://github.com/IqbalHussein/protohybrid",
     ),
     dict(
+        slug="room-booker", title="Room Booker", mark="calendar",
+        short="Books Carleton library study rooms every night, using the rooms and times each person sets in a small web app.",
+        lede=("Study rooms at Carleton's library fill up fast. Each person sets the rooms and times they want "
+              "in a scheduler web app, and a service running every night in Docker books them seven days "
+              "ahead under that person's own account. It reads slot times from the booking system's own "
+              "availability data instead of guessing from the page, and refuses to click if the two disagree."),
+        points=[
+            "A weekly editor for time blocks, each with up to five rooms in priority order: if the first is taken, it tries the next.",
+            "Flags when two people want the same room at overlapping times, and keeps each person within the library's three-hour daily limit.",
+            "Each night's result (booked, taken or failed) shows on the person's profile, and failures name the step that broke.",
+            "Profiles are encrypted and locked behind a passcode, and new ones need an invite code.",
+        ],
+        stack="Java, Spring Boot, Selenium, Docker, JavaScript, Vercel Functions and Blob",
+        live="https://room-booking-scheduler.vercel.app",
+        repo="https://github.com/IqbalHussein/room-booking-system",
+    ),
+    dict(
         slug="mycelium", title="Mycelium", mark="sequence",
         short="A Chrome DevTools panel that draws your app's network calls as a live sequence diagram.",
         lede=("The Network tab lists requests in time order, which makes it hard to see which action "
@@ -196,22 +213,6 @@ PROJECTS = [
         demo="Choosing six Java files, generating the class diagram, then zooming and panning around it.",
         live=None,
         repo="https://github.com/IqbalHussein/UML-generator",
-    ),
-    dict(
-        slug="room-booker", title="Room Booker", mark="calendar",
-        short="Books a Carleton library study room every night, on a fixed weekly schedule.",
-        lede=("Study rooms at Carleton's library fill up fast. This service runs every night in Docker "
-              "and books the same room seven days ahead. It reads slot times from the booking system's "
-              "own availability data instead of guessing from the page, and refuses to click if the "
-              "two disagree."),
-        points=[
-            "Every run ends as succeeded, skipped, unavailable or failed. A room that's already taken isn't a failure.",
-            "Failures name the step that broke and what the booker actually saw.",
-            "Slot matching and parsing are unit-tested against recorded responses, without a browser.",
-        ],
-        stack="Java, Spring Boot, Selenium, Docker",
-        live=None,
-        repo="https://github.com/IqbalHussein/room-booking-system",
     ),
 ]
 
