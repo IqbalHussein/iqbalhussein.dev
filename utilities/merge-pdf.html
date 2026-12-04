@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDFs — Iqbal Hussein</title>
+<meta name="description" content="Merge several PDFs into one in your browser. Files are never uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239E1A1F'/><circle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="wordmark" href="../index.html">iqbal hussein</a>
+  <nav aria-label="Main"><a href="../work.html">work</a><a href="../utilities.html" aria-current="page">utilities</a><a href="../about.html">about</a><a href="../contact.html">contact</a></nav>
+</header>
+
+<main class="tool-page">
+  <h1>merge pdfs</h1>
+  <div class="merge-layout">
+    <p class="lede">Add PDFs, put them in order and merge them into one file. It all happens in your
+    browser, so your files are never uploaded.</p>
+    <div class="drop" id="drop">
+      <p>Drop PDFs here, or</p>
+      <label class="btn">Choose PDFs<input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden></label>
+    </div>
+    <ol class="file-list" id="files" aria-label="PDFs to merge, in order"></ol>
+    <form class="merge-form" id="merge-form" novalidate>
+      <label class="field"><span>Name for the merged PDF</span>
+        <span class="name-input"><input id="out-name" value="merged" autocomplete="off" required><span>.pdf</span></span>
+      </label>
+      <button class="btn btn-solid" type="submit" id="merge-btn" disabled>Merge PDFs</button>
+    </form>
+    <p class="status" id="status" role="status">Add at least two PDFs to merge.</p>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="merge.js"></script>
+<footer class="foot">
+  <a href="mailto:iqbalabdishakur15@gmail.com">iqbalabdishakur15@gmail.com</a>
+  <a href="https://github.com/IqbalHussein">GitHub</a>
+</footer>
+</body>
+</html>

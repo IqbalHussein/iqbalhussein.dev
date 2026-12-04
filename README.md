@@ -12,7 +12,14 @@ All content (projects, descriptions, links, pictograms) lives in `build.py`. Edi
 python3 build.py
 ```
 
-This writes `index.html`, `work.html`, `about.html`, `contact.html` and `work/<project>.html`. Styles are in `styles.css`.
+This writes `index.html`, `work.html`, `utilities.html`, `about.html`, `contact.html`, `work/<project>.html` and the utility pages in `utilities/`. Styles are in `styles.css`.
+
+## Utilities
+
+Small tools that run entirely in the browser:
+
+- **Timer** (`utilities/timer.html`, `utilities/timer.js`): a dot timer with adjustable work, short break and long break lengths, and a task list with optional due dates and time to complete. Settings and tasks are saved in the visitor's browser.
+- **Merge PDFs** (`utilities/merge-pdf.html`, `utilities/merge.js`): merges PDFs locally using [pdf-lib](https://pdf-lib.js.org) (MIT, bundled in `vendor/`). Files are never uploaded.
 
 ## Deploying
 

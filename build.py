@@ -75,6 +75,21 @@ MARKS = {
       <rect x="68" y="76" width="44" height="12" class="s fill"/>
       <path d="M30 76 V60 H90 V76 M60 60 V52"/>
       <path class="tri" d="M54 52 L60 44 L66 52 Z"/>""",
+    "dots": """
+      <circle cx="21" cy="21" r="8"/><circle cx="47" cy="21" r="8"/><circle cx="73" cy="21" r="8"/><circle cx="99" cy="21" r="8"/>
+      <circle cx="21" cy="47" r="8"/><circle cx="47" cy="47" r="8"/>
+      <circle class="s" cx="73" cy="47" r="8"/><circle class="s fill" cx="73" cy="47" r="4.5"/>
+      <circle class="fill" cx="99" cy="47" r="8"/>
+      <circle class="fill" cx="21" cy="73" r="8"/><circle class="fill" cx="47" cy="73" r="8"/><circle class="fill" cx="73" cy="73" r="8"/><circle class="fill" cx="99" cy="73" r="8"/>
+      <circle class="fill" cx="21" cy="99" r="8"/><circle class="fill" cx="47" cy="99" r="8"/><circle class="fill" cx="73" cy="99" r="8"/><circle class="fill" cx="99" cy="99" r="8"/>""",
+    "merge": """
+      <rect x="8" y="18" width="34" height="46"/>
+      <rect class="hollow" x="18" y="30" width="34" height="46"/>
+      <rect class="hollow" x="28" y="42" width="34" height="46"/>
+      <path d="M68 65 H84 M78 59 L84 65 L78 71"/>
+      <rect class="s" x="88" y="34" width="26" height="62"/>
+      <g class="thin"><line x1="93" y1="48" x2="109" y2="48"/><line x1="93" y1="58" x2="109" y2="58"/>
+      <line x1="93" y1="68" x2="109" y2="68"/><line x1="93" y1="78" x2="105" y2="78"/></g>""",
     "calendar": """
       <rect x="10" y="18" width="100" height="84"/>
       <line x1="10" y1="32" x2="110" y2="32"/>
@@ -217,6 +232,16 @@ PROJECTS = [
 ]
 
 # ---------------------------------------------------------------------------
+# Utilities: small tools that run entirely in the browser.
+# ---------------------------------------------------------------------------
+UTILITIES = [
+    dict(slug="timer", title="Timer", mark="dots",
+         short="A dot timer for work periods and breaks, with a task list beside it."),
+    dict(slug="merge-pdf", title="Merge PDFs", mark="merge",
+         short="Combine several PDFs into one, in the order you choose. Your files never leave your device."),
+]
+
+# ---------------------------------------------------------------------------
 # Templates
 # ---------------------------------------------------------------------------
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -239,7 +264,7 @@ def host(url):
 
 def page(title, body, prefix="", current=None, description=None, home=False):
     nav = []
-    for label, href in (("Work", "work.html"), ("About", "about.html"), ("Contact", "contact.html")):
+    for label, href in (("Work", "work.html"), ("Utilities", "utilities.html"), ("About", "about.html"), ("Contact", "contact.html")):
         cur = ' aria-current="page"' if current == label else ""
         nav.append(f'<a href="{prefix}{href}"{cur}>{label.lower()}</a>')
     desc = escape(description or f"{NAME} builds software. Selected projects, with live sites and source code.")
@@ -356,6 +381,103 @@ def build_project(i):
     return page(f"{p['title']} — {NAME}", body, prefix="../", current="Work", description=p["short"])
 
 
+def build_utilities():
+    rows = []
+    for u in UTILITIES:
+        rows.append(f"""
+    <li class="row">
+      <a class="row-main" href="utilities/{u['slug']}.html">
+        {mark(u['mark'])}
+        <span class="row-title">{escape(u['title'])}</span>
+        <span class="row-short">{escape(u['short'])}</span>
+      </a>
+    </li>""")
+    body = f"""
+<main class="work-page">
+  <h1>utilities</h1>
+  <ol class="index" aria-label="Utilities">{''.join(rows)}
+  </ol>
+</main>"""
+    return page(f"Utilities \u2014 {NAME}", body, current="Utilities",
+                description="Small tools that run in your browser: a dot timer with a task list, and a PDF merger.")
+
+
+def build_timer():
+    def num(id_, label, value, lo, hi):
+        return (f'<label class="field"><span>{label}</span>'
+                f'<input type="number" id="{id_}" value="{value}" min="{lo}" max="{hi}" step="1" inputmode="numeric" required></label>')
+    body = f"""
+<main class="tool-page">
+  <h1>timer</h1>
+  <div class="timer-layout">
+    <section class="timer" aria-label="Timer">
+      <p class="phase" id="phase">Work period 1 of 4</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="clock" id="clock" role="timer">25:00</p>
+      <div class="tool-actions">
+        <button class="btn btn-solid" type="button" id="start">Start</button>
+        <button class="btn" type="button" id="reset">Reset</button>
+        <button class="btn" type="button" id="skip">Skip</button>
+      </div>
+      <ol class="cycle" id="cycle" aria-label="Work periods before the long break"></ol>
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="fields">
+          {num("set-work", "Work period (minutes)", 25, 1, 180)}
+          {num("set-short", "Short break (minutes)", 5, 1, 60)}
+          {num("set-long", "Long break (minutes)", 15, 1, 120)}
+          {num("set-every", "Work periods before a long break", 4, 1, 12)}
+          <label class="check"><input type="checkbox" id="set-auto" checked><span>Start the next period automatically</span></label>
+        </div>
+      </details>
+    </section>
+    <section class="tasks" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Tasks</h2>
+      <form class="task-form" id="task-form" novalidate>
+        <label class="field field-wide"><span>Task</span><input id="task-text" autocomplete="off" required></label>
+        <label class="field"><span>Due date (optional)</span><input type="date" id="task-due"></label>
+        <label class="field"><span>Time to complete (optional)</span><input id="task-ttc" autocomplete="off" placeholder="45m or 1h 30m"></label>
+        <p class="form-error" id="task-error" role="alert"></p>
+        <button class="btn btn-solid" type="submit">Add task</button>
+      </form>
+      <p class="task-summary" id="task-summary"></p>
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty" id="task-empty">No tasks yet. Add one above.</p>
+    </section>
+  </div>
+</main>
+<script src="timer.js"></script>"""
+    return page(f"Timer \u2014 {NAME}", body, prefix="../", current="Utilities",
+                description="A dot timer for work periods and breaks, with a task list.")
+
+
+def build_merge():
+    body = f"""
+<main class="tool-page">
+  <h1>merge pdfs</h1>
+  <div class="merge-layout">
+    <p class="lede">Add PDFs, put them in order and merge them into one file. It all happens in your
+    browser, so your files are never uploaded.</p>
+    <div class="drop" id="drop">
+      <p>Drop PDFs here, or</p>
+      <label class="btn">Choose PDFs<input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden></label>
+    </div>
+    <ol class="file-list" id="files" aria-label="PDFs to merge, in order"></ol>
+    <form class="merge-form" id="merge-form" novalidate>
+      <label class="field"><span>Name for the merged PDF</span>
+        <span class="name-input"><input id="out-name" value="merged" autocomplete="off" required><span>.pdf</span></span>
+      </label>
+      <button class="btn btn-solid" type="submit" id="merge-btn" disabled>Merge PDFs</button>
+    </form>
+    <p class="status" id="status" role="status">Add at least two PDFs to merge.</p>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="merge.js"></script>"""
+    return page(f"Merge PDFs \u2014 {NAME}", body, prefix="../", current="Utilities",
+                description="Merge several PDFs into one in your browser. Files are never uploaded.")
+
+
 def build_about():
     langs = "Python, TypeScript, Rust, Java"
     body = f"""
@@ -395,9 +517,13 @@ def main():
     (ROOT / "work.html").write_text(build_work())
     (ROOT / "about.html").write_text(build_about())
     (ROOT / "contact.html").write_text(build_contact())
+    (ROOT / "utilities").mkdir(exist_ok=True)
+    (ROOT / "utilities.html").write_text(build_utilities())
+    (ROOT / "utilities" / "timer.html").write_text(build_timer())
+    (ROOT / "utilities" / "merge-pdf.html").write_text(build_merge())
     for i, p in enumerate(PROJECTS):
         (ROOT / "work" / f"{p['slug']}.html").write_text(build_project(i))
-    print(f"Built {4 + len(PROJECTS)} pages.")
+    print(f"Built {7 + len(PROJECTS)} pages.")
 
 
 if __name__ == "__main__":

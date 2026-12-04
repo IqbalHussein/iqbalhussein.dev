@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timer — Iqbal Hussein</title>
+<meta name="description" content="A dot timer for work periods and breaks, with a task list.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239E1A1F'/><circle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="wordmark" href="../index.html">iqbal hussein</a>
+  <nav aria-label="Main"><a href="../work.html">work</a><a href="../utilities.html" aria-current="page">utilities</a><a href="../about.html">about</a><a href="../contact.html">contact</a></nav>
+</header>
+
+<main class="tool-page">
+  <h1>timer</h1>
+  <div class="timer-layout">
+    <section class="timer" aria-label="Timer">
+      <p class="phase" id="phase">Work period 1 of 4</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="clock" id="clock" role="timer">25:00</p>
+      <div class="tool-actions">
+        <button class="btn btn-solid" type="button" id="start">Start</button>
+        <button class="btn" type="button" id="reset">Reset</button>
+        <button class="btn" type="button" id="skip">Skip</button>
+      </div>
+      <ol class="cycle" id="cycle" aria-label="Work periods before the long break"></ol>
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="fields">
+          <label class="field"><span>Work period (minutes)</span><input type="number" id="set-work" value="25" min="1" max="180" step="1" inputmode="numeric" required></label>
+          <label class="field"><span>Short break (minutes)</span><input type="number" id="set-short" value="5" min="1" max="60" step="1" inputmode="numeric" required></label>
+          <label class="field"><span>Long break (minutes)</span><input type="number" id="set-long" value="15" min="1" max="120" step="1" inputmode="numeric" required></label>
+          <label class="field"><span>Work periods before a long break</span><input type="number" id="set-every" value="4" min="1" max="12" step="1" inputmode="numeric" required></label>
+          <label class="check"><input type="checkbox" id="set-auto" checked><span>Start the next period automatically</span></label>
+        </div>
+      </details>
+    </section>
+    <section class="tasks" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Tasks</h2>
+      <form class="task-form" id="task-form" novalidate>
+        <label class="field field-wide"><span>Task</span><input id="task-text" autocomplete="off" required></label>
+        <label class="field"><span>Due date (optional)</span><input type="date" id="task-due"></label>
+        <label class="field"><span>Time to complete (optional)</span><input id="task-ttc" autocomplete="off" placeholder="45m or 1h 30m"></label>
+        <p class="form-error" id="task-error" role="alert"></p>
+        <button class="btn btn-solid" type="submit">Add task</button>
+      </form>
+      <p class="task-summary" id="task-summary"></p>
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty" id="task-empty">No tasks yet. Add one above.</p>
+    </section>
+  </div>
+</main>
+<script src="timer.js"></script>
+<footer class="foot">
+  <a href="mailto:iqbalabdishakur15@gmail.com">iqbalabdishakur15@gmail.com</a>
+  <a href="https://github.com/IqbalHussein">GitHub</a>
+</footer>
+</body>
+</html>
